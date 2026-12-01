@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4-4 Notes: Graphing from Intercept Form</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Same look as 4-1 Notes Vertex Form: one centered column, one step at a time */
+:root {
+  --bg: #f3f6f8; --paper: #ffffff; --ink: #1d2a33; --muted: #5b6b76; --grid: #e1e8ed; --axis: #8a9aa5;
+  --parent: #a3b1ba; --accent: #1f6fd1; --accent-soft: #e3eefb; --good: #1f8a4c; --good-soft: #e2f4e9;
+  --bad: #b8432f; --bad-soft: #fbe7e3; --line: #d3dce2; --int: #c2410c; --int-soft: #fdecdf; --hl2: #f6e27a;
+  --display: "Lexend", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12181d; --paper: #1a232a; --ink: #e6edf2; --muted: #9aaab5; --grid: #26323b; --axis: #5d6f7b;
+  --parent: #5f707b; --accent: #6aa8f5; --accent-soft: #1d3149; --good: #5cc98a; --good-soft: #17352a;
+  --bad: #f08a76; --bad-soft: #3d221d; --line: #2c3a44; --int: #f59e62; --int-soft: #3a2616; --hl2: #6b5d1a; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12181d; --paper: #1a232a; --ink: #e6edf2; --muted: #9aaab5; --grid: #26323b; --axis: #5d6f7b;
+  --parent: #5f707b; --accent: #6aa8f5; --accent-soft: #1d3149; --good: #5cc98a; --good-soft: #17352a;
+  --bad: #f08a76; --bad-soft: #3d221d; --line: #2c3a44; --int: #f59e62; --int-soft: #3a2616; --hl2: #6b5d1a; color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lesson { font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); border: 0; padding: 0; cursor: pointer; }
+.dot.on { background: var(--accent); }
+.dot.done { background: var(--good); }
+h1 { font-family: var(--display); font-size: clamp(24px, 5vw, 32px); line-height: 1.2; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 62ch; }
+.muted { color: var(--muted); }
+.eq { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 5vw, 30px); text-align: center; padding: 6px 0; }
+.eq.sm { font-size: clamp(18px, 4vw, 22px); }
+.int { color: var(--int); font-weight: 700; }
+.vf { color: var(--accent); font-weight: 700; }
+.graph { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px; }
+canvas { display: block; width: 100%; aspect-ratio: 1 / 1; max-width: 560px; margin: 0 auto; }
+.legend { display: flex; gap: 18px; justify-content: center; font-size: 14px; color: var(--muted); flex-wrap: wrap; padding-top: 4px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin-right: 6px; }
+.legend .li i { background: var(--int); }
+.legend .lv i { background: var(--accent); }
+.legend .la i { width: 18px; height: 0; border-radius: 0; border-top: 2px dashed var(--parent); vertical-align: middle; }
+.ctrl { display: flex; flex-direction: column; gap: 6px; }
+.ctrl label { font-weight: 700; }
+input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.chips .lbl { font-size: 14px; color: var(--muted); margin-right: 2px; }
+button { font: inherit; cursor: pointer; }
+.chip { background: var(--accent-soft); color: var(--ink); border: 1px solid transparent; border-radius: 999px; padding: 6px 14px; font-family: var(--display); font-size: 15px; }
+.chip:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.q { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.q h2 { font-family: var(--display); font-size: 19px; margin: 0; font-weight: 700; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 8px; padding: 8px 16px; }
+.opt:hover { border-color: var(--accent); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.fb { min-height: 1.5em; font-weight: 700; }
+.fb.right { color: var(--good); }
+.fb.wrong { color: var(--bad); }
+.work { font-family: var(--display); font-weight: 500; font-size: 18px; background: var(--good-soft); border-radius: 8px; padding: 8px 12px; }
+.nav { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; }
+.btn { background: var(--accent); color: var(--paper); border: 0; border-radius: 8px; padding: 10px 22px; font-family: var(--display); font-weight: 500; }
+.btn.sm { font-size: 15px; padding: 8px 18px; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn:disabled { opacity: .35; cursor: default; }
+.rule { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 8px; }
+.rule div { display: flex; gap: 10px; flex-wrap: wrap; }
+.rule b { font-family: var(--display); min-width: 9.5em; }
+.vin { display: flex; align-items: center; gap: 6px 8px; font-family: var(--display); font-size: 20px; flex-wrap: wrap; }
+.vin input { width: 4.2em; font: inherit; font-size: 18px; padding: 4px 8px; border: 2px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); text-align: center; }
+.vin input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.vin input.ok { border-color: var(--good); background: var(--good-soft); }
+.vin .gap { width: 10px; }
+.small { font-size: 14px; }
+[hidden] { display: none !important; }
+p.big { font-size: 21px; line-height: 1.5; }
+h1.big { font-size: clamp(28px, 6vw, 38px); }
+.graph.mini { max-width: 360px; width: 100%; margin: 0 auto; }
+.notes { background: var(--accent-soft); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.notes h2 { font-family: var(--display); font-size: 20px; margin: 0; }
+.checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.checks label { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; }
+.checks input { width: 20px; height: 20px; accent-color: var(--good); }
+.finish { display: flex; align-items: center; gap: 16px; background: var(--good-soft); border: 2px solid var(--good); border-radius: 10px; padding: 16px; }
+.finish b { display: block; font-family: var(--display); font-size: 24px; color: var(--good); }
+.badge { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--good); color: var(--paper); display: grid; place-items: center; font-size: 32px; font-weight: 700; }
+.goal { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+.goal b { font-family: var(--display); }
+/* FOIL stepper */
+.foil { font-family: var(--display); font-size: clamp(30px, 8vw, 44px); text-align: center; letter-spacing: .02em; }
+.foil span { border-radius: 6px; padding: 0 3px; transition: background .2s; }
+.foil span.h1 { background: var(--accent-soft); outline: 2px solid var(--accent); }
+.foil span.h2 { background: var(--hl2); outline: 2px solid var(--int); }
+.foilrows { display: grid; gap: 6px; font-family: var(--display); font-size: 19px; }
+.foilrows div { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+.foilrows div b { display: inline-block; min-width: 5.6em; color: var(--muted); font-size: 15px; }
+/* box method */
+.box { display: grid; grid-template-columns: 3.2em repeat(2, minmax(5em, 7em)); gap: 4px; justify-content: center; font-family: var(--display); font-size: 22px; }
+.box > div { display: grid; place-items: center; min-height: 2.4em; }
+.box .hd { color: var(--accent); font-weight: 700; }
+.box .cell { background: var(--int-soft); border: 2px solid var(--line); border-radius: 6px; padding: 4px; }
+.box .cell.diag { border-color: var(--int); }
+.box input { width: 100%; font: inherit; font-size: 19px; text-align: center; border: 2px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); padding: 4px; }
+.box input.bad { border-color: var(--bad); background: var(--bad-soft); }
+.box input.ok { border-color: var(--good); background: var(--good-soft); }
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; font-size: .9em; line-height: 1.1; margin: 0 2px; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 3px; }
+.reveal { display: grid; gap: 8px; }
+.reveal .row { font-family: var(--display); font-size: 20px; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+.reveal .row small { display: block; font-family: var(--body); font-size: 14px; color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) { .step { animation: in .25s ease-out; } @keyframes in { from { opacity: .4; transform: translateY(6px); } } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="lesson">4.4 · Graphing from Intercept Form</div>
+    <div class="dots" id="dots"></div>
+  </header>
+  <main id="step" class="step" style="display:flex;flex-direction:column;gap:16px"></main>
+  <div class="nav">
+    <button class="btn ghost" id="back">← Back</button>
+    <button class="btn" id="next">Next →</button>
+  </div>
+</div>
+
+<script>
+// ---------- formatting helpers ----------
+const M = n => n < 0 ? "−" + fmtNum(-n) : fmtNum(n);
+function fmtNum(n) { return Number.isInteger(n) ? String(n) : String(+n.toFixed(2)); }
+const coef = a => a === 1 ? "" : a === -1 ? "−" : a === 0.5 ? "½" : M(a);
+const fac = p => p === 0 ? "x" : `(x ${p > 0 ? "−" : "+"} ${fmtNum(Math.abs(p))})`;
+const frac = (n, d) => `<span class="frac"><span>${n}</span><span>${d}</span></span>`;
+function poly(a, b, c) {
+  let s = `${coef(a)}x²`;
+  if (b) s += ` ${b > 0 ? "+" : "−"} ${Math.abs(b) === 1 ? "" : Math.abs(b)}x`;
+  if (c) s += ` ${c > 0 ? "+" : "−"} ${Math.abs(c)}`;
+  return s;
+}
+const interceptEq = (a, p, q) => `y = ${coef(a)}${fac(p)}${fac(q)}`;
+function vertexEq(a, h, k) {
+  let s = `y = ${coef(a)}${h === 0 ? "x²" : fac(h) + "²"}`;
+  if (k) s += ` ${k > 0 ? "+" : "−"} ${fmtNum(Math.abs(k))}`;
+  return s;
+}
+const solve = (a, p, q) => { const h = (p + q) / 2; return { a, b: -a * (p + q), c: a * p * q, h, k: a * (h - p) * (h - q) }; };
+function halo(g) { g.strokeStyle = css("--paper"); g.lineWidth = 4; g.lineJoin = "round"; }
+function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+const num = s => { s = String(s).trim().replace(/[−–]/g, "-").replace(/^\+/, ""); if (s === "" ) return NaN; if (s === "-") return NaN; return +s; };
+const shuffle = arr => arr.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(v => v[1]);
+
+// ---------- graph ----------
+// spec: { a, p, q, showInt, showVertex, showAxis, extra:[{x,y}] }
+function draw(cv, spec) {
+  const dpr = window.devicePixelRatio || 1, r = cv.getBoundingClientRect();
+  const W = Math.max(200, r.width), H = Math.max(200, r.height);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const R = 10, sx = x => (x + R) / (2 * R) * W, sy = y => H - (y + R) / (2 * R) * H;
+  g.fillStyle = css("--paper"); g.fillRect(0, 0, W, H);
+  g.lineWidth = 1; g.strokeStyle = css("--grid");
+  for (let i = -R; i <= R; i++) { g.beginPath(); g.moveTo(sx(i), 0); g.lineTo(sx(i), H); g.moveTo(0, sy(i)); g.lineTo(W, sy(i)); g.stroke(); }
+  g.strokeStyle = css("--axis"); g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(sx(0), 0); g.lineTo(sx(0), H); g.moveTo(0, sy(0)); g.lineTo(W, sy(0)); g.stroke();
+  g.fillStyle = css("--muted"); g.font = "11px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "top";
+  for (let i = -R + 2; i < R; i += 2) if (i) g.fillText(i, sx(i), sy(0) + 3);
+  g.textAlign = "right"; g.textBaseline = "middle";
+  for (let i = -R + 2; i < R; i += 2) if (i) g.fillText(i, sx(0) - 4, sy(i));
+  const { a, p, q } = spec, s = solve(a, p, q);
+  if (spec.showAxis) {
+    g.save(); g.setLineDash([7, 6]); g.strokeStyle = css("--parent"); g.lineWidth = 2;
+    g.beginPath(); g.moveTo(sx(s.h), 0); g.lineTo(sx(s.h), H); g.stroke(); g.restore();
+  }
+  g.save(); g.strokeStyle = css("--accent"); g.lineWidth = 3.5; g.beginPath(); let first = true;
+  for (let px = 0; px <= W; px++) {
+    const x = px / W * 2 * R - R, y = a * (x - p) * (x - q);
+    if (y > R + 2 || y < -R - 2) { first = true; continue; }
+    first ? g.moveTo(px, sy(y)) : g.lineTo(px, sy(y)); first = false;
+  }
+  g.stroke(); g.restore();
+  const dot = (x, y, col, rad = 6) => { g.fillStyle = col; g.beginPath(); g.arc(sx(x), sy(y), rad, 0, 7); g.fill(); };
+  const label = (x, y, txt, below) => {
+    g.fillStyle = css("--ink"); g.font = "bold 13px system-ui, sans-serif"; g.textBaseline = below ? "top" : "bottom";
+    let lx = sx(x), al = "center";
+    if (lx < 40) { al = "left"; lx = sx(x) + 6; } else if (lx > W - 40) { al = "right"; lx = sx(x) - 6; }
+    g.textAlign = al; halo(g); g.strokeText(txt, lx, sy(y) + (below ? 10 : -10)); g.fillText(txt, lx, sy(y) + (below ? 10 : -10));
+  };
+  (spec.extra || []).forEach(e => dot(e.x, e.y, css("--accent"), 4.5));
+  if (spec.showInt) {
+    const below = a < 0; // opens down: intercept labels under the axis
+    g.font = "bold 13px system-ui, sans-serif"; g.textBaseline = below ? "top" : "bottom";
+    [...new Set([p, q])].forEach(x => {
+      dot(x, 0, css("--int"));
+      const left = x < s.h;
+      g.fillStyle = css("--ink"); g.textAlign = left ? "right" : "left";
+      let lx = sx(x) + (left ? -8 : 8);
+      halo(g); g.strokeText(`(${M(x)}, 0)`, lx, sy(0) + (below ? 8 : -8)); g.fillText(`(${M(x)}, 0)`, lx, sy(0) + (below ? 8 : -8));
+    });
+  }
+  if (spec.showVertex && Math.abs(s.k) <= R) { dot(s.h, s.k, css("--accent"), 7); label(s.h, s.k, `(${M(s.h)}, ${M(s.k)})`, a > 0); }
+}
+
+// ---------- widgets ----------
+function question(el, prompt, options, correct, why, onRight) {
+  const q = document.createElement("div"); q.className = "q";
+  q.innerHTML = `<h2>${prompt}</h2><div class="opts"></div><div class="fb" aria-live="polite"></div>`;
+  const opts = q.querySelector(".opts"), fb = q.querySelector(".fb");
+  let done = false;
+  options.forEach(o => {
+    const b = document.createElement("button"); b.className = "opt"; b.textContent = o;
+    b.onclick = () => {
+      opts.querySelectorAll(".opt").forEach(x => x.classList.remove("wrong"));
+      if (o === correct) { b.classList.add("right"); fb.className = "fb right"; fb.innerHTML = "Yes! " + why; if (!done) { done = true; onRight && onRight(); } }
+      else { b.classList.add("wrong"); fb.className = "fb wrong"; fb.textContent = "Not quite. Look carefully at the signs and try another answer."; }
+    };
+    opts.appendChild(b);
+  });
+  el.appendChild(q);
+  return q;
+}
+const inp = (ans, label) => `<input data-ans="${ans}" inputmode="text" autocomplete="off" aria-label="${label}">`;
+
+// One fill-in question. it = { prompt, help, tpl, why, hint(values)->string }
+function fillIn(el, it, onRight) {
+  const q = document.createElement("div"); q.className = "q";
+  q.innerHTML = `<h2>${it.prompt}</h2>${it.help ? `<p class="small muted">${it.help}</p>` : ""}
+    <div class="vin">${it.tpl}<button class="btn sm">Check</button></div>
+    <div class="fb" aria-live="polite"></div><div class="work" hidden></div>`;
+  const ins = [...q.querySelectorAll("input")], fb = q.querySelector(".fb"), work = q.querySelector(".work");
+  let done = false;
+  const check = () => {
+    let ok = true;
+    const vals = ins.map(i => num(i.value));
+    ins.forEach((i, j) => { const good = Math.abs(vals[j] - +i.dataset.ans) < 1e-9; i.classList.toggle("ok", good); i.classList.toggle("bad", !good); if (!good) ok = false; });
+    if (ok) {
+      fb.className = "fb right"; fb.textContent = "Yes!";
+      if (it.why) { work.hidden = false; work.innerHTML = it.why; }
+      if (!done) { done = true; onRight && onRight(); }
+    } else {
+      fb.className = "fb wrong";
+      fb.textContent = (it.hint && it.hint(vals)) || "Not yet. Check the boxes in red and try again.";
+    }
+  };
+  q.querySelector(".btn").onclick = check;
+  ins.forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+  el.appendChild(q);
+  return q;
+}
+
+// run items one after another; each appears when the previous one is right
+function chain(el, items, onDone) {
+  let i = 0;
+  const next = () => {
+    if (i >= items.length) { onDone && onDone(); return; }
+    const it = items[i++];
+    if (it.mc) question(el, it.prompt, it.options, it.correct, it.why, next);
+    else fillIn(el, it, next);
+  };
+  next();
+}
+
+// ---------- the 4 steps for a(x - p)(x - q) ----------
+function convertSteps(a, p, q) {
+  const s = solve(a, p, q);
+  const binB = -(p + q), binC = p * q;
+  const sub = x => `(${M(s.h)} ${x > 0 ? "−" : "+"} ${Math.abs(x)})`;
+  const items = [];
+  items.push({
+    prompt: "Step 1. Multiply to get standard form. What are a, b, and c?",
+    help: a === 1 ? "Multiply the binomials with double distribute or the box method. Then combine like terms."
+      : `Multiply the two binomials first, then distribute the ${M(a)}.`,
+    tpl: `a = ${inp(s.a, "a")}<span class="gap"></span>b = ${inp(s.b, "b")}<span class="gap"></span>c = ${inp(s.c, "c")}`,
+    why: (a === 1 ? "" : `${coef(a)}(${poly(1, binB, binC)}) → `) + `y = ${poly(s.a, s.b, s.c)}`,
+    hint: v => (v[0] !== s.a ? (a === -1 ? "A − in front means a = −1. " : `a is the number in front: ${M(a)}. `) : "") +
+      (a !== 1 && v[1] === binB ? `Remember to distribute the ${M(a)} to every term. ` : "") +
+      "Multiply again and check your signs.",
+  });
+  items.push({
+    prompt: `Step 2. Find h using h = ${frac("−b", "2a")}`,
+    tpl: `h = ${inp(s.h, "h")}`,
+    why: `h = ${frac(`−(${M(s.b)})`, `2(${M(s.a)})`)} = ${frac(M(-s.b), M(2 * s.a))} = ${M(s.h)}`,
+    hint: v => v[0] === -s.h ? "Check your sign. −b means the opposite of b, and watch the sign of 2a." : "h = −b ÷ 2a. Put in b and a from Step 1.",
+  });
+  items.push({
+    prompt: "Step 3. Find k: plug h in for x in the intercept form",
+    help: `k = ${coef(a)}${sub(p)}${sub(q)}`,
+    tpl: `k = ${inp(s.k, "k")}`,
+    why: `k = ${coef(a)}${sub(p)}${sub(q)} = ${coef(a)}(${M(s.h - p)})(${M(s.h - q)}) = ${M(s.k)}`,
+    hint: () => `Work inside each set of parentheses first, then multiply${a !== 1 ? ` by ${M(a)}` : ""}.`,
+  });
+  const right = vertexEq(s.a, s.h, s.k);
+  const opts = [...new Set([right, vertexEq(s.a, -s.h, s.k), vertexEq(s.a, s.h, -s.k), vertexEq(s.a, -s.h, -s.k)])];
+  items.push({ mc: true, prompt: "Step 4. Write it in vertex form y = a(x − h)² + k", options: shuffle(opts), correct: right,
+    why: `The vertex is (${M(s.h)}, ${M(s.k)}). Watch the sign: h = ${M(s.h)} is written as ${s.h === 0 ? "x²" : fac(s.h)}.` });
+  return { s, items };
+}
+
+function walkthrough(el, cfg) {
+  const { a, p, q } = cfg;
+  const { s, items } = convertSteps(a, p, q);
+  el.innerHTML = `<h1>${cfg.title}</h1>${cfg.intro ? `<p>${cfg.intro}</p>` : ""}
+    <div class="eq">${interceptEq(a, p, q)}</div>
+    <div id="work"></div>
+    <div id="after" hidden style="display:flex;flex-direction:column;gap:12px">
+      <div class="eq sm vf">${vertexEq(s.a, s.h, s.k)}</div>
+      <div class="graph"><canvas id="cv"></canvas>
+        <div class="legend"><span class="lv"><i></i>vertex (${M(s.h)}, ${M(s.k)})</span><span class="li"><i></i>x-intercepts</span><span class="la"><i></i>axis of symmetry x = ${M(s.h)}</span></div></div>
+      <p>${cfg.outro || `Check: the x-intercepts are <span class="int">(${M(p)}, 0)</span> and <span class="int">(${M(q)}, 0)</span>, the same numbers from the factors (with the opposite sign).`}</p>
+    </div>`;
+  const work = el.querySelector("#work"), after = el.querySelector("#after"), cv = el.querySelector("#cv");
+  window.__redraw = null;
+  const extraItems = cfg.extraItems ? cfg.extraItems(s) : [];
+  chain(work, items, () => {
+    after.hidden = false;
+    const xs = [s.h - 1, s.h + 1].map(x => ({ x, y: a * (x - p) * (x - q) }));
+    window.__redraw = () => draw(cv, { a, p, q, showInt: true, showVertex: true, showAxis: true, extra: xs });
+    window.__redraw();
+    if (extraItems.length) chain(after, extraItems);
+  });
+}
+
+// ---------- steps ----------
+const steps = [
+  // 0: intro
+  el => {
+    el.innerHTML = `<h1 class="big">Intercept form</h1>
+      <div class="goal"><b>I can…</b> transform quadratic equations of the form y = a(x − p)(x − q).</div>
+      <p class="big">This form is called <span class="int">Intercept Form</span>:</p>
+      <div class="eq">y = a(x − <span class="int">p</span>)(x − <span class="int">q</span>)</div>
+      <p class="big">Like standard form, we will convert it to <span class="vf">Vertex Form</span> to graph it.</p>
+      <div class="graph mini"><canvas id="cv"></canvas><div class="legend"><span class="li"><i></i>x-intercepts</span></div></div>
+      <p class="big">This is y = (x − 2)(x − 6). It crosses the x-axis at <span class="int">(2, 0)</span> and <span class="int">(6, 0)</span>. That is why it is called intercept form!</p>`;
+    const cv = el.querySelector("#cv");
+    window.__redraw = () => draw(cv, { a: 1, p: 2, q: 6, showInt: true });
+    window.__redraw();
+    question(el, "What are the x-intercepts of y = (x − 3)(x + 1)?", ["(3, 0) and (−1, 0)", "(−3, 0) and (1, 0)", "(3, 0) and (1, 0)"],
+      "(3, 0) and (−1, 0)", "Use the opposite sign of the number in each factor, just like h in vertex form.");
+  },
+  // 1: double distribute
+  el => {
+    el.innerHTML = `<h1>Method 1: Double distribute</h1>
+      <p>Before we can convert, we need to multiply binomials. Multiply each term in the first set of parentheses by each term in the second.</p>
+      <div class="foil" id="f">(<span>x</span> <span>− 3</span>)(<span>x</span> <span>+ 4</span>)</div>
+      <div class="foilrows" id="rows"></div>
+      <div class="chips"><button class="btn sm" id="nx">Show next step</button><button class="chip" id="rs">Start over</button></div>`;
+    const t = [...el.querySelectorAll("#f span")], rows = el.querySelector("#rows"), nx = el.querySelector("#nx");
+    const S = [
+      [0, 2, "First", "x · x = x²"], [0, 3, "Outer", "x · 4 = 4x"], [1, 2, "Inner", "−3 · x = −3x"], [1, 3, "Last", "−3 · 4 = −12"],
+      [null, null, "Write it", "x² + 4x − 3x − 12"], [null, null, "Combine", "4x − 3x = x, so <b style='color:var(--good);min-width:0;font-size:inherit'>x² + x − 12</b>"],
+    ];
+    let i = 0;
+    const show = () => {
+      t.forEach(x => x.className = "");
+      if (i < S.length) {
+        const [u, v, name, txt] = S[i];
+        if (u !== null) { t[u].className = "h1"; t[v].className = "h2"; }
+        const d = document.createElement("div"); d.innerHTML = `<b>${name}</b>${txt}`; rows.appendChild(d);
+        i++;
+      }
+      nx.disabled = i >= S.length;
+    };
+    nx.onclick = show;
+    el.querySelector("#rs").onclick = () => { i = 0; rows.innerHTML = ""; t.forEach(x => x.className = ""); nx.disabled = false; };
+    window.__redraw = null;
+  },
+  // 2: box method
+  el => {
+    el.innerHTML = `<h1>Method 2: The box method</h1>
+      <p>Put one binomial across the top and the other down the side. Multiply to fill each box.</p>
+      <div class="eq sm">(x − 3)(x + 4)</div>
+      <div class="box" id="bx">
+        <div></div><div class="hd">x</div><div class="hd">−3</div>
+        <div class="hd">x</div><div class="cell">${inp("x²", "x times x")}</div><div class="cell diag">${inp("-3x", "x times −3")}</div>
+        <div class="hd">4</div><div class="cell diag">${inp("4x", "4 times x")}</div><div class="cell">${inp("-12", "4 times −3")}</div>
+      </div>
+      <div class="chips"><button class="btn sm" id="ck">Check the box</button></div>
+      <div class="fb" id="fb" aria-live="polite"></div>
+      <div id="more"></div>`;
+    const ins = [...el.querySelectorAll("#bx input")], fb = el.querySelector("#fb"), more = el.querySelector("#more");
+    const norm = s => String(s).replace(/\s/g, "").replace(/[−–]/g, "-").replace(/^\+/, "").toLowerCase().replace("^2", "²").replace(/^x2$/, "x²");
+    let done = false;
+    el.querySelector("#ck").onclick = () => {
+      let ok = true;
+      ins.forEach(i => { const g = norm(i.value) === norm(i.dataset.ans); i.classList.toggle("ok", g); i.classList.toggle("bad", !g); if (!g) ok = false; });
+      if (!ok) { fb.className = "fb wrong"; fb.textContent = "Not yet. Multiply the top label by the side label for each red box. Watch the signs."; return; }
+      fb.className = "fb right"; fb.textContent = "Yes! Now combine the two boxes on the diagonal (outlined): they are like terms.";
+      if (done) return; done = true;
+      fillIn(more, { prompt: "Combine like terms. (x − 3)(x + 4) = x² + __x + __", tpl: `x² + ${inp(1, "x coefficient")}x + ${inp(-12, "constant")}`,
+        why: "−3x + 4x = x, so the answer is x² + x − 12. Same answer as Method 1!",
+        hint: v => v[0] === 7 || v[0] === -7 ? "Add −3x and 4x, don't subtract them." : "Add the two diagonal boxes: −3x + 4x." });
+    };
+    window.__redraw = null;
+  },
+  // 3: your turn multiplying
+  el => {
+    el.innerHTML = `<h1>Your turn: multiply</h1><p>Use either method. Type just the numbers. If the term is subtracted, type a negative.</p><div id="w"></div>`;
+    const P = [[-2, 4], [5, -1], [3, 7]].map(([u, v]) => ({ p: -u, q: -v })); // (x+2)(x-4) etc.
+    chain(el.querySelector("#w"), P.map(({ p, q }) => {
+      const b = -(p + q), c = p * q;
+      return { prompt: `${fac(p)}${fac(q)} = x² + __x + __`, tpl: `x² + ${inp(b, "x coefficient")}x + ${inp(c, "constant")}`,
+        why: `${fac(p)}${fac(q)} = ${poly(1, b, c)}`,
+        hint: v => v[1] === -c ? "Check the sign of the last term: a negative times a positive is negative." : "Multiply every pair of terms, then combine the middle two." };
+    }));
+    window.__redraw = null;
+  },
+  // 4: a value
+  el => {
+    el.innerHTML = `<h1>What if there is an a value?</h1>
+      <div class="eq"><span class="vf">2</span>(x + 4)(x − 5)</div>
+      <div class="reveal" id="rv"></div>
+      <div class="chips"><button class="btn sm" id="nx">Show next step</button></div>
+      <div id="more"></div>`;
+    const R = [
+      ["(x + 4)(x − 5) = x² − 5x + 4x − 20 = x² − x − 20", "1) Multiply the binomials first, using either method."],
+      ["2(x² − x − 20) = 2x² − 2x − 40", "2) Then distribute the a value to every term."],
+    ];
+    let i = 0; const rv = el.querySelector("#rv"), nx = el.querySelector("#nx"), more = el.querySelector("#more");
+    nx.onclick = () => {
+      if (i >= R.length) return;
+      const [m, c] = R[i++]; const d = document.createElement("div"); d.className = "row"; d.innerHTML = `<small>${c}</small>${m}`; rv.appendChild(d);
+      if (i >= R.length) {
+        nx.hidden = true;
+        chain(more, [
+          { prompt: "Try it: y = −(x + 5)(x − 1). First multiply the binomials.", tpl: `x² + ${inp(4, "x coefficient")}x + ${inp(-5, "constant")}`,
+            why: "(x + 5)(x − 1) = x² − x + 5x − 5 = x² + 4x − 5" },
+          { prompt: "Now distribute the negative sign. What are a, b, and c?", help: "A − in front means a = −1.",
+            tpl: `a = ${inp(-1, "a")}<span class="gap"></span>b = ${inp(-4, "b")}<span class="gap"></span>c = ${inp(5, "c")}`,
+            why: "−(x² + 4x − 5) = −x² − 4x + 5", hint: () => "Change the sign of every term." },
+        ]);
+      }
+    };
+    window.__redraw = null;
+  },
+  // 5: plan
+  el => {
+    el.innerHTML = `<h1>Intercept form to vertex form</h1>
+      <div class="eq">y = a(x − p)(x − q) <span class="muted">→</span> <span class="vf">y = a(x − h)² + k</span></div>
+      <div class="rule">
+        <div><b>Step 1</b><span>Multiply to get standard form y = ax² + bx + c</span></div>
+        <div><b>Step 2</b><span>Find h with h = −b ÷ 2a</span></div>
+        <div><b>Step 3</b><span>Find k: plug h in for x</span></div>
+        <div><b>Step 4</b><span>Write y = a(x − h)² + k and graph it</span></div>
+      </div>
+      <p class="muted">Bonus: the x-intercepts (p, 0) and (q, 0) come straight from the factors. Use them to check your graph!</p>`;
+    window.__redraw = null;
+  },
+  el => walkthrough(el, { title: "Example 1", a: 1, p: 2, q: 6, intro: "Work through each step. The next step appears when you get it right." }),
+  el => walkthrough(el, { title: "Example 2", a: 1, p: -2, q: 4,
+    outro: `The x-intercepts are <span class="int">(−2, 0)</span> and <span class="int">(4, 0)</span>. Also note: the y-intercept is c = <b>−8</b>.` }),
+  el => walkthrough(el, { title: "Example 3", a: -1, p: -5, q: 1, intro: "This one has a negative a value. Multiply first, then distribute the negative sign." }),
+  // 9: explorer - vertex halfway
+  el => {
+    const st = { a: 1, p: 2, q: 6 };
+    el.innerHTML = `<h1>The vertex is halfway</h1>
+      <p>Move the sliders to change the x-intercepts. Watch where the vertex goes.</p>
+      <div class="eq" id="eq"></div>
+      <div class="graph"><canvas id="cv"></canvas><div class="legend"><span class="lv"><i></i>vertex</span><span class="li"><i></i>x-intercepts</span><span class="la"><i></i>axis of symmetry</span></div></div>
+      <p class="eq sm" id="mid"></p>
+      <div class="ctrl"><label for="sp">p: <span id="vp"></span></label><input type="range" id="sp" min="-8" max="8" step="1"></div>
+      <div class="ctrl"><label for="sq">q: <span id="vq"></span></label><input type="range" id="sq" min="-8" max="8" step="1"></div>
+      <div class="chips"><span class="lbl">a:</span><button class="chip" data-a="1">1</button><button class="chip" data-a="-1">−1</button><button class="chip" data-a="0.5">½</button></div>`;
+    const cv = el.querySelector("#cv"), sp = el.querySelector("#sp"), sq = el.querySelector("#sq");
+    const show = () => {
+      const s = solve(st.a, st.p, st.q);
+      el.querySelector("#eq").innerHTML = interceptEq(st.a, st.p, st.q);
+      el.querySelector("#vp").textContent = M(st.p); el.querySelector("#vq").textContent = M(st.q);
+      el.querySelector("#mid").innerHTML = `h = ${frac(`${M(st.p)} + ${st.q < 0 ? "(" + M(st.q) + ")" : M(st.q)}`, "2")} = <span class="vf">${M(s.h)}</span>`;
+      draw(cv, { ...st, showInt: true, showVertex: true, showAxis: true });
+    };
+    sp.value = st.p; sq.value = st.q;
+    sp.oninput = () => { st.p = +sp.value; show(); }; sq.oninput = () => { st.q = +sq.value; show(); };
+    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { st.a = +b.dataset.a; show(); });
+    window.__redraw = show; show();
+    question(el, "The vertex is always ___ the two x-intercepts.", ["halfway between", "on the left of", "on the y-axis between"], "halfway between",
+      "The axis of symmetry cuts the parabola in half, so h is the average of p and q.", () =>
+      question(el, "For y = (x + 2)(x − 4), the intercepts are −2 and 4. What is h?", ["−2", "1", "2", "−1"], "1",
+        "(−2 + 4) ÷ 2 = 1. That matches h = −b ÷ 2a from Example 2. Use either way to check your work!"));
+  },
+  // 10: try on your own
+  el => walkthrough(el, { title: "Try this on your own!", a: -2, p: -3, q: -7, intro: "Multiply the binomials, then distribute the −2." }),
+  // 11: rules
+  el => {
+    el.innerHTML = `<h1>What you need to remember</h1>
+      <div class="eq sm">y = a(x − <span class="int">p</span>)(x − <span class="int">q</span>)</div>
+      <div class="rule">
+        <div><b>x-intercepts</b><span>(p, 0) and (q, 0): use the opposite sign</span></div>
+        <div><b>Step 1</b><span>Multiply the binomials, then distribute a → ax² + bx + c</span></div>
+        <div><b>Step 2</b><span>h = −b ÷ 2a (or halfway between p and q)</span></div>
+        <div><b>Step 3</b><span>k = plug h in for x</span></div>
+        <div><b>Step 4</b><span>Vertex form: y = a(x − h)² + k, vertex (h, k)</span></div>
+        <div><b>a is positive</b><span>opens up, vertex is a minimum</span></div>
+        <div><b>a is negative</b><span>opens down, vertex is a maximum</span></div>
+      </div>`;
+    window.__redraw = null;
+  },
+  ...[[1, 1, 5], [1, -4, 2], [-1, 3, -1], [2, 1, 3], [-1, -6, -2]].map((e, i, arr) => el => practice(el, e, i + 1, arr.length)),
+  // finish
+  el => {
+    el.innerHTML = `<h1>Almost done!</h1>
+      <p>You can now turn intercept form into vertex form and graph it.</p>
+      <div class="notes">
+        <h2>Make sure your notes are filled out</h2>
+        <p>Check off each part of your <b>4-4 Notes: Graphing from Intercept Form</b> sheet when it is complete.</p>
+        <div class="checks" id="checks"></div>
+      </div>
+      <div class="finish" id="done" hidden>
+        <div class="badge" aria-hidden="true">✓</div>
+        <div><b>You are done!</b><span>Show your teacher your completed notes.</span></div>
+      </div>
+      <p class="muted">Need to fill something in? Tap any dot at the top to go back to that step.</p>`;
+    const parts = ["Part 1: Intercept form", "Part 2: Multiplying binomials", "Part 3: When there is an a", "Part 4: Examples 1–3", "Part 5: Vertex is halfway", "Part 6: Try on your own", "Part 7: Practice (all 5)"];
+    const box = el.querySelector("#checks"), done = el.querySelector("#done");
+    const upd = () => { done.hidden = [...box.querySelectorAll("input")].some(c => !c.checked); };
+    parts.forEach((p, i) => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" id="np${i}"> ${p}`; l.querySelector("input").onchange = upd; box.appendChild(l); });
+    window.__redraw = null;
+  },
+];
+
+function practice(el, [a, p, q], n, total) {
+  walkthrough(el, { title: `Practice ${n} of ${total}`, a, p, q,
+    extraItems: s => [{ mc: true, prompt: "Does it open up or down? Is the vertex a max or a min?", options: ["opens up, minimum", "opens up, maximum", "opens down, minimum", "opens down, maximum"],
+      correct: a > 0 ? "opens up, minimum" : "opens down, maximum", why: a > 0 ? "a is positive, so it opens up and the vertex is the lowest point." : "a is negative, so it opens down and the vertex is the highest point." }] });
+}
+
+// ---------- stepper ----------
+let cur = 0;
+const main = document.getElementById("step"), dots = document.getElementById("dots"), back = document.getElementById("back"), next = document.getElementById("next");
+steps.forEach((_, i) => { const d = document.createElement("button"); d.className = "dot"; d.setAttribute("aria-label", "Step " + (i + 1)); d.onclick = () => go(i); dots.appendChild(d); });
+function go(i) {
+  cur = Math.max(0, Math.min(steps.length - 1, i));
+  main.innerHTML = ""; main.classList.remove("step"); void main.offsetWidth; main.classList.add("step");
+  steps[cur](main);
+  [...dots.children].forEach((d, j) => { d.className = "dot" + (j === cur ? " on" : j < cur ? " done" : ""); });
+  back.disabled = cur === 0; next.disabled = cur === steps.length - 1;
+  window.scrollTo({ top: 0 });
+}
+back.onclick = () => go(cur - 1);
+next.onclick = () => go(cur + 1);
+window.addEventListener("resize", () => window.__redraw && window.__redraw());
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => window.__redraw && window.__redraw());
+new MutationObserver(() => window.__redraw && window.__redraw()).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+go(0);
+</script>
+</body>
+</html>
