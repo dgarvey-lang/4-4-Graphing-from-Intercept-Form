@@ -23,3 +23,11 @@ When graphing, the pattern (over 1 up 1, over 2 up 4, over 3 up 9) is shown in a
 
 - `4-4 Notes Graphing from Intercept Form - Student.pdf`: a 3-page fill-in sheet that follows the lesson
 - `4-4 Notes Graphing from Intercept Form - Answer Key.pdf`: the same sheet with answers and graphs
+
+## Warm up
+
+Standard form to vertex form: y = 2x² + 8x + 5 (find the vertex, identify a, write vertex form, graph).
+
+- `4-4 Warm Up - Student.pdf`: one-page worksheet
+- `4-4 Warm Up - Answer Key.pdf`: the same page with answers and the graph
+- `4-4 Warm Up.pptx`: 5 slides to present (the problem, then one slide per step), with speaker notes
