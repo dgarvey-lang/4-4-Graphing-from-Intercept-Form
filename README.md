@@ -1,22 +1,23 @@
-# 4-4 Notes: Graphing from Intercept Form
+# 4-4 Notes Graphing from Intercept Form
 
-An interactive, step-by-step lesson for turning y = a(x − p)(x − q) into vertex form and graphing it.
+An interactive, step-by-step lesson: start from intercept form y = a(x − p)(x − q), graph the x-intercepts, average them to get the x of the vertex, plug x into intercept form to get y, then write the equation in vertex form and graph it with the pattern (over 1 up 1, over 2 up 4, over 3 up 9).
 
-Open `4-4 Notes Graphing from Intercept Form.html` in a browser (or publish with GitHub Pages; `index.html` redirects to it).
+**Student link:** https://dgarvey-lang.github.io/4-4-Graphing-from-Intercept-Form/
+
+The lesson has **Whiteboard** and **Calculator** buttons (bottom right), the same as 4-3.
+
+You can also open `4-4 Notes Graphing from Intercept Form.html` directly in a browser.
 
 Steps:
-1. Intercept form and its x-intercepts
-2. Multiplying binomials, method 1: double distribute (FOIL)
-3. Multiplying binomials, method 2: box method
-4. Your turn: multiply three binomial pairs
-5. What if there is an a value? 2(x + 4)(x − 5) and −(x + 5)(x − 1)
-6. The 4-step plan: multiply, h = −b ÷ 2a, plug h in for k, write vertex form
-7. Examples 1–3: (x − 2)(x − 6), (x + 2)(x − 4), −(x + 5)(x − 1)
-8. Explore: the vertex is halfway between the x-intercepts
-9. Try this on your own: −2(x + 3)(x + 7)
-10. Summary
-11. Practice 1–5 with checked answers and graphs
-12. Notes checklist
+1. Review: vertex form (same a, vertex (h, k), watch the sign on h)
+2. Graphing from vertex form (the pattern × a)
+3. What is intercept form? (x-intercepts p and q)
+4. The vertex is in the middle: x = (p + q) ÷ 2
+5. Your turn: find the x of the vertex (2 examples)
+6. Intercept form to vertex form: graph the x-intercepts, average them for x, plug x into intercept form for y (worked example)
+7. Practice: intercept form → vertex form → graph (2 problems)
+8. All on your own: y = −2(x + 3)(x + 7)
+9. Notes checklist
 
 ## Student notes sheet
 
