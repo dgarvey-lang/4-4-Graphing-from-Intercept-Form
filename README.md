@@ -30,4 +30,4 @@ Standard form to vertex form: y = 2x² + 8x + 5 (find the vertex, identify a, wr
 
 - `4-4 Warm Up - Student.pdf`: one-page worksheet
 - `4-4 Warm Up - Answer Key.pdf`: the same page with answers and the graph
-- `4-4 Warm Up.pptx`: 5 slides to present (the problem, then one slide per step), with speaker notes
+- `4-4 Warm Up.pptx`: 3 slides that match the worksheet, with blanks to type answers into (answers in the speaker notes)
